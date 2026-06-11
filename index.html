@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo das Portas</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* BASE */
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#111827;
+    color:white;
+    overflow:hidden;
+}
+
+/* TELAS */
+.tela{
+    display:none;
+    width:100%;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+/* MOSTRAR TELA */
+.tela:target{
+    display:flex;
+}
+
+/* HOME padrão */
+#home{
+    display:flex;
+}
+
+/* FUNDOS */
+#home{ background:#111827; }
+#fase1{ background:#0f172a; }
+#fase2{ background:#111827; }
+#fase3{ background:#1e1b4b; }
+#vitoria{
+    background:linear-gradient(135deg,#065f46,#22c55e);
+}
+
+/* CONTAINER */
+.container{
+    text-align:center;
+    background:#1f2937;
+    padding:50px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+}
+
+/* TITULO */
+h1{
+    margin-bottom:20px;
+    font-size:40px;
+}
+
+/* TEXTO */
+p{
+    font-size:20px;
+    color:#cbd5e1;
+}
+
+/* BOTÃO */
+.botao{
+    display:inline-block;
+    margin-top:30px;
+    padding:15px 35px;
+    background:#22c55e;
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    font-size:20px;
+    transition:0.3s;
+}
+
+.botao:hover{
+    transform:scale(1.05);
+    background:#16a34a;
+}
+
+/* PORTAS */
+.portas{
+    display:flex;
+    gap:30px;
+    margin-top:20px;
+}
+
+/* PORTA */
+.porta{
+    width:120px;
+    height:200px;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+    border:6px solid rgba(0,0,0,0.4);
+}
+
+.porta:hover{
+    transform:scale(1.05);
+}
+
+/* CORES */
+.marrom{ background:#78350f; }
+.azul{ background:#1d4ed8; }
+.roxa{ background:#7c3aed; }
+
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home" class="tela">
+    <div class="container">
+        <h1>🚪 Jogo das Portas</h1>
+        <p>Escolha a porta correta para vencer!</p>
+
+        <a href="#fase1" class="botao">COMEÇAR</a>
+    </div>
+</div>
+
+<!-- FASE 1 -->
+<div id="fase1" class="tela">
+    <h1>🚪 Fase 1</h1>
+
+    <div class="portas">
+        <a href="#fase1" class="porta marrom">1</a>
+        <a href="#fase2" class="porta marrom">2</a>
+        <a href="#fase1" class="porta marrom">3</a>
+    </div>
+</div>
+
+<!-- FASE 2 -->
+<div id="fase2" class="tela">
+    <h1>🔐 Fase 2</h1>
+
+    <div class="portas">
+        <a href="#fase2" class="porta azul">1</a>
+        <a href="#fase2" class="porta azul">2</a>
+        <a href="#fase3" class="porta azul">3</a>
+    </div>
+</div>
+
+<!-- FASE 3 -->
+<div id="fase3" class="tela">
+    <h1>👁️ Fase Final</h1>
+
+    <div class="portas">
+        <a href="#vitoria" class="porta roxa">1</a>
+        <a href="#fase3" class="porta roxa">2</a>
+        <a href="#fase3" class="porta roxa">3</a>
+    </div>
+</div>
+
+<!-- VITÓRIA -->
+<div id="vitoria" class="tela">
+    <div class="container">
+        <h1>🏆 VOCÊ VENCEU!</h1>
+        <p>Você encontrou todas as portas corretas.</p>
+
+        <a href="#home" class="botao">JOGAR NOVAMENTE</a>
+    </div>
+</div>
+
+</body>
+</html>
